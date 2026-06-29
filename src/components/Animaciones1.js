@@ -1,28 +1,32 @@
-import { View, Text, Animated, StyleSheet } from 'react-native'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect } from 'react';
+import { Animated, StyleSheet } from 'react-native';
 
 const Animaciones1 = () => {
-  const [animacion] = useState(new Animated.Value(0))
+  const [animacion] = useState(new Animated.Value(0));
+
   useEffect(() => {
     Animated.timing(animacion, {
-       toValue: 1, //valor al que va a llegar
-       duration: 500, //duracion de la animacion
-       useNativeDriver: true, // usar el driver nativo para mejor rendimiento
+      toValue: 1,
+      duration: 1000,
+      useNativeDriver: true,
     }).start();
-  }, [])
+  }, []);
 
   return (
-    <Animated.View style={{ opacity: animacion }}>
-      <Text style={styles.texto}>Animacion 1</Text>
-    </Animated.View>
-  )
-}
+    <Animated.Image
+      source={{ uri: 'https://reactnative.dev/img/tiny_logo.png' }}
+      style={[styles.imagen, { opacity: animacion }]}
+    />
+  );
+};
 
 const styles = StyleSheet.create({
-  texto: {
-    fontSize: 20,
-    textAlign: 'center'
+  imagen: {
+    width: 100,
+    height: 100,
+    alignSelf: 'center',
+    marginTop: 20
   }
-})
+});
 
-export default Animaciones1
+export default Animaciones1;
