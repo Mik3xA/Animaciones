@@ -6,7 +6,7 @@ const Animaciones5 = () => {
 
   const presionarBtn = () => {
     Animated.spring(animacion, {
-      toValue: 0.8,
+      toValue: 0.9,
       useNativeDriver: true,
     }).start();
   };
@@ -14,8 +14,8 @@ const Animaciones5 = () => {
   const soltarBtn = () => {
     Animated.spring(animacion, {
       toValue: 1,
-      friction: 4,
-      tension: 10,
+      friction: 2,
+      tension: 45,
       useNativeDriver: true,
     }).start();
   };
@@ -27,7 +27,7 @@ const Animaciones5 = () => {
         onPressOut={soltarBtn}
       >
         <Animated.View style={[styles.btn, { transform: [{ scale: animacion }] }]}>
-          <Text style={styles.texto}>Iniciar Sesion</Text>
+          <Text style={styles.texto}>Inicializar Sistema</Text>
         </Animated.View>
       </TouchableWithoutFeedback>
     </View>
@@ -37,21 +37,28 @@ const Animaciones5 = () => {
 const styles = StyleSheet.create({
   contenedor: {
     alignItems: 'center',
-    marginVertical: 20
+    marginVertical: 15,
+    paddingHorizontal: 20
   },
   btn: {
-    backgroundColor: 'cornflowerblue',
-    width: 280,
-    height: 80,
+    backgroundColor: '#00F0FF',
+    width: '100%',
+    height: 55,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 10
+    borderRadius: 14,
+    elevation: 12,
+    shadowColor: '#00F0FF',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.8,
+    shadowRadius: 15,
   },
   texto: {
-    color: '#FFF',
-    fontWeight: 'bold',
+    color: '#090F1C',
+    fontWeight: '900',
     textTransform: 'uppercase',
-    fontSize: 28
+    fontSize: 16,
+    letterSpacing: 2
   }
 });
 

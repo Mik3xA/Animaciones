@@ -2,43 +2,88 @@ import React, { useState, useEffect } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 
 const Animaciones2 = () => {
-  const [animacion] = useState(new Animated.Value(-200));
+  const [posicionX] = useState(new Animated.Value(-150));
+  const [opacidad] = useState(new Animated.Value(0));
 
   useEffect(() => {
-    Animated.timing(animacion, {
-      toValue: 0,
-      duration: 800,
-      useNativeDriver: true,
-    }).start();
+    Animated.parallel([
+      Animated.timing(posicionX, {
+        toValue: 0,
+        duration: 1200,
+        useNativeDriver: true,
+      }),
+      Animated.timing(opacidad, {
+        toValue: 1,
+        duration: 1200,
+        useNativeDriver: true,
+      })
+    ]).start();
   }, []);
 
   return (
-    <Animated.ScrollView style={[styles.scroll, { transform: [{ translateY: animacion }] }]}>
-      <View style={styles.caja}>
-        <Text style={styles.texto}>Elemento Scroll 1</Text>
-      </View>
-      <View style={styles.caja}>
-        <Text style={styles.texto}>Elemento Scroll 2</Text>
-      </View>
-    </Animated.ScrollView>
+    <View style={styles.tarjeta}>
+      <Text style={styles.subtitulo}>Componente ScrollView (Neon Neon)</Text>
+      <Animated.ScrollView 
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={[styles.scroll, { opacity: opacidad, transform: [{ translateX: posicionX }] }]}
+      >
+        <View style={[styles.caja, { borderColor: '#E91E63' }]}>
+          <Text style={styles.textoCaja}>MODULO ALPHA</Text>
+        </View>
+        <View style={[styles.caja, { borderColor: '#9C27B0' }]}>
+          <Text style={styles.textoCaja}>MODULO BETA</Text>
+        </View>
+        <View style={[styles.caja, { borderColor: '#3F51B5' }]}>
+          <Text style={styles.textoCaja}>MODULO GAMMA</Text>
+        </View>
+      </Animated.ScrollView>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
+  tarjeta: {
+    backgroundColor: '#131A2A',
+    marginHorizontal: 20,
+    marginVertical: 10,
+    borderRadius: 16,
+    padding: 20,
+    borderWidth: 1,
+    borderColor: '#D946EF',
+    elevation: 8,
+    shadowColor: '#D946EF',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.5,
+    shadowRadius: 10,
+  },
+  subtitulo: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: '#D946EF',
+    marginBottom: 15,
+    textTransform: 'uppercase',
+    letterSpacing: 1.5,
+    textAlign: 'center'
+  },
   scroll: {
-    margin: 20,
-    backgroundColor: '#f0f0f0',
-    borderRadius: 10,
-    height: 120
+    flexDirection: 'row'
   },
   caja: {
-    padding: 20,
-    borderBottomWidth: 1,
-    borderBottomColor: '#ccc'
+    width: 140,
+    height: 70,
+    marginRight: 15,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#0F1422',
+    borderWidth: 2,
   },
-  texto: {
-    textAlign: 'center',
-    fontSize: 16
+  textoCaja: {
+    fontWeight: '900',
+    fontSize: 13,
+    color: '#FFF',
+    letterSpacing: 0.5
   }
 });
 
